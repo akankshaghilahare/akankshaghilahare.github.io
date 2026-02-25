@@ -1,0 +1,2564 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akanksha Ghilahare — Performance Marketer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-dark: #0e0b08;
+        --bg-card: #1a1612;
+        --bg-warm: #2a2118;
+        --text-primary: #f5f0eb;
+        --text-secondary: #a89b8c;
+        --text-muted: #6b5f52;
+        --accent-orange: #e8734a;
+        --accent-green: #4ade80;
+        --accent-blue: #60a5fa;
+        --accent-pink: #f472b6;
+        --border-color: #2e261e;
+        --font-display: "Instrument Serif", serif;
+        --font-heading: "Syne", sans-serif;
+        --font-body: "Space Grotesk", sans-serif;
+        --font-mono: "DM Mono", monospace;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        background: var(--bg-dark);
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-dark);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--text-muted);
+        border-radius: 3px;
+      }
+
+      /* Grain Overlay */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      /* Navigation */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 1.25rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        backdrop-filter: blur(20px);
+        background: rgba(14, 11, 8, 0.8);
+        border-bottom: 1px solid rgba(46, 38, 30, 0.5);
+        transition: transform 0.4s ease;
+      }
+
+      .nav-logo {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        font-size: 1.1rem;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        letter-spacing: 0.05em;
+        transition: color 0.3s;
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--text-primary);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--text-primary);
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-cta {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--bg-dark);
+        background: var(--text-primary);
+        padding: 0.6rem 1.4rem;
+        border-radius: 100px;
+        text-decoration: none;
+        letter-spacing: 0.03em;
+        transition: all 0.3s;
+      }
+
+      .nav-cta:hover {
+        background: var(--accent-orange);
+        color: #fff;
+        transform: scale(1.03);
+      }
+
+      /* Mobile Nav Toggle */
+      .nav-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+      }
+
+      .nav-toggle span {
+        width: 24px;
+        height: 2px;
+        background: var(--text-primary);
+        transition: all 0.3s;
+        display: block;
+      }
+
+      /* =================== HERO =================== */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 8rem 2rem 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -30%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(232, 115, 74, 0.06) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .hero-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+        max-width: 1200px;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-greeting {
+        font-family: var(--font-mono);
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        letter-spacing: 0.03em;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.8s ease 0.3s forwards;
+      }
+
+      .hero-status {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        letter-spacing: 0.03em;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.8s ease 0.5s forwards;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--accent-green);
+        border-radius: 50%;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4);
+        }
+        50% {
+          opacity: 0.8;
+          box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
+        }
+      }
+
+      .hero-headline {
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .hero-headline h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.8rem, 7vw, 5.5rem);
+        line-height: 1.08;
+        font-weight: 400;
+        color: var(--text-primary);
+        max-width: 800px;
+      }
+
+      .hero-headline h1 .line {
+        display: block;
+        overflow: hidden;
+      }
+
+      .hero-headline h1 .line-inner {
+        display: block;
+        transform: translateY(110%);
+        animation: slideUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .hero-headline h1 .line:nth-child(1) .line-inner {
+        animation-delay: 0.4s;
+      }
+      .hero-headline h1 .line:nth-child(2) .line-inner {
+        animation-delay: 0.55s;
+      }
+      .hero-headline h1 .line:nth-child(3) .line-inner {
+        animation-delay: 0.7s;
+      }
+
+      .hero-headline h1 em {
+        font-style: italic;
+        color: var(--accent-orange);
+      }
+
+      @keyframes slideUp {
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-bottom {
+        max-width: 1200px;
+        margin: 3rem auto 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        opacity: 0;
+        animation: fadeUp 0.8s ease 1s forwards;
+      }
+
+      .hero-scroll {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .scroll-line {
+        width: 40px;
+        height: 1px;
+        background: var(--text-muted);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .scroll-line::after {
+        content: "";
+        position: absolute;
+        left: -100%;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--text-primary);
+        animation: scrollLine 2s ease-in-out infinite;
+      }
+
+      @keyframes scrollLine {
+        0% {
+          left: -100%;
+        }
+        50% {
+          left: 0%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      /* =================== SECTION HELPERS =================== */
+      .section {
+        padding: 6rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-label {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 3rem;
+      }
+
+      .section-label::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background: var(--text-muted);
+        border-radius: 50%;
+      }
+
+      .section-label-line {
+        flex: 1;
+        height: 1px;
+        background: var(--border-color);
+      }
+
+      /* Reveal animation */
+      .reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.2s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.3s;
+      }
+      .reveal-delay-4 {
+        transition-delay: 0.4s;
+      }
+
+      /* =================== EXPERTISE =================== */
+      .expertise {
+        padding: 6rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .expertise-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .expertise-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+      }
+
+      .expertise-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(232, 115, 74, 0.3);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .expertise-card-header {
+        padding: 1.5rem 1.5rem 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .expertise-card-year {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        letter-spacing: 0.05em;
+      }
+
+      .expertise-card-arrow {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+
+      .expertise-card:hover .expertise-card-arrow {
+        background: var(--text-primary);
+        border-color: var(--text-primary);
+      }
+
+      .expertise-card:hover .expertise-card-arrow svg {
+        stroke: var(--bg-dark);
+        transform: translate(2px, -2px);
+      }
+
+      .expertise-card-arrow svg {
+        width: 14px;
+        height: 14px;
+        stroke: var(--text-secondary);
+        transition: all 0.3s;
+      }
+
+      .expertise-card-title {
+        font-family: var(--font-heading);
+        font-size: 1.6rem;
+        font-weight: 600;
+        padding: 0 1.5rem;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      .expertise-card-sep {
+        margin: 1rem 1.5rem;
+        height: 1px;
+        background: var(--border-color);
+      }
+
+      .expertise-card-visual {
+        width: 100%;
+        aspect-ratio: 16/10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .expertise-card-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .expertise-card:hover .expertise-card-visual img {
+        transform: scale(1.05);
+      }
+
+      /* Card Visual Backgrounds */
+      .card-google {
+        background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+      }
+      .card-meta {
+        background: linear-gradient(135deg, #0099ff 0%, #00d4ff 100%);
+      }
+      .card-whatsapp {
+        background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      }
+      .card-linkedin {
+        background: linear-gradient(135deg, #0077b5 0%, #00a0dc 100%);
+      }
+
+      .card-icon {
+        font-size: 4rem;
+        filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+      }
+
+      /* =================== ABOUT =================== */
+      .about {
+        padding: 8rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .about-text p {
+        font-family: var(--font-body);
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+      }
+
+      .about-text strong {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      .about-photo {
+        position: relative;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .about-photo-frame {
+        width: 340px;
+        height: 420px;
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid var(--border-color);
+        background: var(--bg-card);
+      }
+
+      .about-photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%) contrast(1.1);
+        transition: filter 0.5s;
+      }
+
+      .about-photo-frame:hover img {
+        filter: grayscale(0%) contrast(1);
+      }
+
+      .about-photo-decoration {
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        width: 80px;
+        height: 80px;
+        border: 1px solid var(--border-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* =================== CASE STUDIES =================== */
+      .case-studies {
+        padding: 6rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .case-studies-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .case-study-item {
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 2rem 2.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        background: transparent;
+        text-decoration: none;
+        color: inherit;
+        transition-delay: 0s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .case-study-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: var(--accent-orange);
+        transform: scaleY(0);
+        transform-origin: center;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        border-radius: 16px 0 0 16px;
+      }
+
+      .case-study-item:hover::before {
+        transform: scaleY(1);
+      }
+
+      .case-study-item.reveal {
+        transition-delay: calc(0.12s * var(--i, 0));
+      }
+
+      .case-study-item:hover {
+        background: var(--bg-card);
+        border-color: rgba(232, 115, 74, 0.4);
+        transform: translateX(10px) scale(1.01);
+        box-shadow:
+          0 12px 40px rgba(0, 0, 0, 0.25),
+          0 0 0 1px rgba(232, 115, 74, 0.15);
+      }
+
+      .case-study-item-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 400;
+        line-height: 1.2;
+        position: relative;
+        display: inline-block;
+      }
+
+      .case-study-item-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 0;
+        height: 2px;
+        background: var(--accent-orange);
+        transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .case-study-item:hover .case-study-item-title::after {
+        width: 100%;
+      }
+
+      .case-study-item-meta {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        flex-shrink: 0;
+      }
+
+      .case-study-item-date {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        letter-spacing: 0.05em;
+      }
+
+      .case-study-item:hover .case-study-item-arrow {
+        background: var(--accent-orange);
+        border-color: var(--accent-orange);
+        transform: translateX(4px);
+      }
+
+      .case-study-item:hover .case-study-item-arrow svg {
+        stroke: #fff;
+        transform: translateX(3px);
+      }
+
+      .case-study-item-arrow {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .case-study-item-arrow svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--text-secondary);
+        transition: all 0.3s;
+      }
+
+      /* =================== CASE STUDY DETAIL =================== */
+      .case-detail {
+        display: none;
+        padding: 4rem 2rem 6rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .case-detail.active {
+        display: block;
+        animation: fadeIn 0.6s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .case-detail-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        margin-bottom: 2rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 0.5rem 1rem;
+        border-radius: 100px;
+      }
+
+      .case-detail-back:hover {
+        color: var(--text-primary);
+        border-color: rgba(232, 115, 74, 0.5);
+        background: var(--bg-warm);
+      }
+
+      .case-detail-hero {
+        margin-bottom: 4rem;
+      }
+
+      .case-detail-hero h2 {
+        font-family: var(--font-heading);
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+      }
+
+      .case-detail-hero p {
+        font-family: var(--font-display);
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        color: var(--text-secondary);
+        line-height: 1.5;
+        max-width: 700px;
+        font-style: italic;
+      }
+
+      .case-detail-hero-img {
+        margin-top: 2rem;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        max-height: 320px;
+        background: var(--bg-card);
+      }
+
+      .case-detail-hero-img img {
+        width: 100%;
+        height: 100%;
+        max-height: 320px;
+        object-fit: cover;
+        display: block;
+      }
+
+.case-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+      .case-detail-section {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+        border-left-width: 4px;
+      }
+
+      .case-detail-section:has(.problem-title) {
+        border-left-color: var(--accent-orange);
+      }
+
+      .case-detail-section:has(.solution-title) {
+        border-left-color: var(--accent-green);
+      }
+
+      .case-detail-section h3 {
+        font-family: var(--font-heading);
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.01em;
+      }
+
+      .case-detail-section h3.problem-title {
+        color: var(--accent-orange);
+      }
+      .case-detail-section h3.solution-title {
+        color: var(--accent-green);
+      }
+
+      .case-detail-section p {
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+      }
+
+      .case-detail-section ul {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+      }
+
+      .case-detail-section ul li {
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: var(--text-secondary);
+        padding-left: 1.2rem;
+        position: relative;
+      }
+
+      .case-detail-section ul li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--accent-orange);
+      }
+
+      .case-detail-stats {
+        display: flex;
+        gap: 2rem;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+      }
+
+      .stat-item {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 1.2rem 1.5rem;
+        flex: 1;
+        min-width: 140px;
+      }
+
+      .stat-value {
+        font-family: var(--font-heading);
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--accent-orange);
+      }
+
+      .stat-label {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        margin-top: 0.3rem;
+        letter-spacing: 0.05em;
+      }
+
+      /* =================== CONTACT POPUP =================== */
+      .contact-popup-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(8px);
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.3s ease,
+          visibility 0.3s ease;
+      }
+
+      .contact-popup-overlay.open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .contact-popup {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 2.5rem;
+        max-width: 420px;
+        width: 100%;
+        position: relative;
+        transform: scale(0.95);
+        transition: transform 0.3s ease;
+      }
+
+      .contact-popup-overlay.open .contact-popup {
+        transform: scale(1);
+      }
+
+      .contact-popup-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        width: 36px;
+        height: 36px;
+        border: none;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 1.75rem;
+        line-height: 1;
+        cursor: pointer;
+        border-radius: 50%;
+        transition:
+          color 0.3s,
+          background 0.3s;
+      }
+
+      .contact-popup-close:hover {
+        color: var(--text-primary);
+        background: var(--bg-warm);
+      }
+
+      .contact-popup-title {
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        padding-right: 2rem;
+      }
+
+      .contact-popup-content p {
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+        line-height: 1.6;
+      }
+
+      .contact-popup-content a {
+        color: var(--accent-orange);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .contact-popup-content a:hover {
+        color: var(--text-primary);
+      }
+
+      /* =================== FOOTER =================== */
+      .footer {
+        padding: 6rem 2rem 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .footer-top {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-bottom: 4rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-link {
+        font-family: var(--font-body);
+        font-size: 1rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: color 0.3s;
+        position: relative;
+      }
+
+      .footer-link:hover {
+        color: var(--text-primary);
+      }
+
+      .footer-tagline {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .footer-tagline p {
+        font-family: var(--font-display);
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        line-height: 1.6;
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .footer-tagline p strong {
+        color: var(--text-primary);
+        font-weight: 400;
+      }
+
+      .footer-contact {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-contact a {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-contact a:hover {
+        color: var(--text-primary);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .footer-bottom p {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        letter-spacing: 0.05em;
+      }
+
+      /* =================== HORIZONTAL SCROLL MARQUEE =================== */
+      .marquee-section {
+        overflow: hidden;
+        padding: 3rem 0;
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marqueeScroll 20s linear infinite;
+      }
+
+      .marquee-item {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-style: italic;
+        color: var(--text-muted);
+        white-space: nowrap;
+        padding: 0 2rem;
+        opacity: 0.4;
+      }
+
+      .marquee-item .dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background: var(--accent-orange);
+        border-radius: 50%;
+        margin: 0 1.5rem;
+        vertical-align: middle;
+      }
+
+      @keyframes marqueeScroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* =================== PAGE TRANSITIONS =================== */
+      .page-main {
+        transition: opacity 0.3s ease;
+      }
+      .page-main.hidden {
+        opacity: 0;
+        pointer-events: none;
+        position: absolute;
+      }
+
+      /* =================== RESPONSIVE =================== */
+      @media (max-width: 900px) {
+        .expertise-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .about-content {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .about-photo {
+          justify-content: center;
+          order: -1;
+        }
+
+        .about-photo-frame {
+          width: 280px;
+          height: 340px;
+        }
+
+        .case-detail-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .case-study-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+          padding: 1.5rem 2rem;
+        }
+
+        .case-study-item-meta {
+          width: 100%;
+          justify-content: space-between;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav-links {
+          display: none;
+        }
+        .nav-cta {
+          display: none;
+        }
+        .nav-toggle {
+          display: flex;
+        }
+
+        .nav-links.open {
+          display: flex;
+          flex-direction: column;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: var(--bg-dark);
+          padding: 2rem;
+          gap: 1.5rem;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero {
+          padding: 7rem 1.5rem 3rem;
+        }
+
+        .section,
+        .expertise,
+        .about,
+        .case-studies {
+          padding-left: 1.5rem;
+          padding-right: 1.5rem;
+        }
+
+        .expertise-card-title {
+          font-size: 1.3rem;
+        }
+
+        .footer-contact {
+          flex-direction: column;
+          align-items: center;
+          gap: 1rem;
+        }
+
+        .footer-top {
+          gap: 1.5rem;
+        }
+
+        .case-detail-stats {
+          flex-direction: column;
+        }
+      }
+
+      /* =================== SMOOTH PAGE LOAD =================== */
+      .page-loader {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-dark);
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          opacity 0.6s ease,
+          visibility 0.6s ease;
+      }
+
+      .page-loader.done {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loader-text {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-style: italic;
+        color: var(--text-secondary);
+        animation: loaderPulse 1s ease-in-out infinite;
+      }
+
+      @keyframes loaderPulse {
+        0%,
+        100% {
+          opacity: 0.4;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* =================== PARALLAX =================== */
+      .parallax-text {
+        will-change: transform;
+      }
+
+      /* =================== EXPERTISE SECTION NAV =================== */
+      .section-nav {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .section-nav-item {
+        font-family: var(--font-body);
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        cursor: pointer;
+        position: relative;
+        padding-bottom: 0.5rem;
+        transition: color 0.3s;
+        border: none;
+        background: none;
+      }
+
+      .section-nav-item.active {
+        color: var(--text-primary);
+      }
+
+      .section-nav-item.active::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--text-primary);
+      }
+
+      /* =================== STAGGER CHILDREN =================== */
+      .stagger-container .reveal {
+        transition-delay: calc(var(--i, 0) * 0.12s);
+      }
+
+      /* Cursor glow effect */
+      .cursor-glow {
+        position: fixed;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(232, 115, 74, 0.04) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 1;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.3s;
+        opacity: 0;
+      }
+
+      body:hover .cursor-glow {
+        opacity: 1;
+      }
+
+      /* SVG Icon styles for cards */
+      .card-svg-icon {
+        width: 80%;
+        max-width: 200px;
+        filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.3));
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+      <span class="loader-text">Akanksha Ghilahare</span>
+    </div>
+
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+      <a
+        href="#"
+        class="nav-logo"
+        onclick="
+          showMain();
+          return false;
+        "
+        >AG</a
+      >
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#expertise" onclick="showMain()">My Expertise</a></li>
+        <li><a href="#case-studies" onclick="showMain()">Case Studies</a></li>
+      </ul>
+      <a
+        href="#"
+        class="nav-cta"
+        onclick="
+          openContactPopup();
+          return false;
+        "
+        >Let's Talk</a
+      >
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Contact Popup -->
+    <div
+      class="contact-popup-overlay"
+      id="contactPopupOverlay"
+      onclick="closeContactPopup(event)"
+      aria-hidden="true"
+    >
+      <div
+        class="contact-popup"
+        id="contactPopup"
+        onclick="event.stopPropagation()"
+        role="dialog"
+        aria-labelledby="contactPopupTitle"
+        aria-modal="true"
+      >
+        <button
+          class="contact-popup-close"
+          onclick="closeContactPopup()"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <h2 class="contact-popup-title" id="contactPopupTitle">
+          Contact Akanksha
+        </h2>
+        <div class="contact-popup-content">
+          <p>
+            <strong>Phone:</strong>
+            <a href="tel:+917089560073">+917089560073</a>
+          </p>
+          <p>
+            <strong>Message on WhatsApp:</strong>
+            <a
+              href="https://wa.me/917089560073"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Send message</a
+            >
+          </p>
+          <p>
+            <strong>Email:</strong>
+            <a href="mailto:akankshaghilahare@gmail.com"
+              >akankshaghilahare@gmail.com</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MAIN PAGE ===== -->
+    <div class="page-main" id="pageMain">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-top">
+          <p class="hero-greeting">Hey, I'm Akanksha Ghilahare</p>
+          <div class="hero-status">
+            <span class="status-dot"></span>
+            <span>available for new projects</span>
+          </div>
+        </div>
+        <div class="hero-headline">
+          <h1>
+            <span class="line"
+              ><span class="line-inner">A performance</span></span
+            >
+            <span class="line"
+              ><span class="line-inner">marketer focused on</span></span
+            >
+            <span class="line"
+              ><span class="line-inner"
+                >turning <em>clicks</em> into</span
+              ></span
+            >
+            <span class="line"
+              ><span class="line-inner"><em>customers</em></span></span
+            >
+          </h1>
+        </div>
+        <div class="hero-bottom">
+          <div class="hero-scroll">
+            <span class="scroll-line"></span>
+            <span>Scroll to explore</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Marquee -->
+      <div class="marquee-section">
+        <div class="marquee-track">
+          <span class="marquee-item">Google Ads <span class="dot"></span></span>
+          <span class="marquee-item">Meta Ads <span class="dot"></span></span>
+          <span class="marquee-item"
+            >WhatsApp Campaigns <span class="dot"></span
+          ></span>
+          <span class="marquee-item"
+            >LinkedIn Ads <span class="dot"></span
+          ></span>
+          <span class="marquee-item"
+            >Performance Marketing <span class="dot"></span
+          ></span>
+          <span class="marquee-item"
+            >Growth Systems <span class="dot"></span
+          ></span>
+          <span class="marquee-item">Google Ads <span class="dot"></span></span>
+          <span class="marquee-item">Meta Ads <span class="dot"></span></span>
+          <span class="marquee-item"
+            >WhatsApp Campaigns <span class="dot"></span
+          ></span>
+          <span class="marquee-item"
+            >LinkedIn Ads <span class="dot"></span
+          ></span>
+          <span class="marquee-item"
+            >Performance Marketing <span class="dot"></span
+          ></span>
+          <span class="marquee-item"
+            >Growth Systems <span class="dot"></span
+          ></span>
+        </div>
+      </div>
+
+      <!-- Expertise -->
+      <section class="expertise" id="expertise">
+        <div class="section-label reveal">
+          <span>My Expertise</span>
+          <span class="section-label-line"></span>
+        </div>
+
+        <div class="expertise-grid stagger-container">
+          <!-- Google Ads -->
+          <div
+            class="expertise-card reveal"
+            style="--i: 0"
+            onclick="showCaseDetail('google-ads')"
+          >
+            <div class="expertise-card-header">
+              <span class="expertise-card-year">2024-26</span>
+              <div class="expertise-card-arrow">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </div>
+            </div>
+            <div class="expertise-card-title">Google Ads</div>
+            <div class="expertise-card-sep"></div>
+            <div class="expertise-card-visual card-google">
+              <img src="assets/img/google_ad.jpeg" alt="Google Ads" />
+            </div>
+          </div>
+
+          <!-- Meta Ads -->
+          <div
+            class="expertise-card reveal"
+            style="--i: 1"
+            onclick="showCaseDetail('meta-ads')"
+          >
+            <div class="expertise-card-header">
+              <span class="expertise-card-year">2024-26</span>
+              <div class="expertise-card-arrow">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </div>
+            </div>
+            <div class="expertise-card-title">Meta Ads</div>
+            <div class="expertise-card-sep"></div>
+            <div class="expertise-card-visual card-meta">
+              <img src="assets/img/meta_ads.jpeg" alt="Meta Ads" />
+            </div>
+          </div>
+
+          <!-- WhatsApp Campaign -->
+          <div
+            class="expertise-card reveal"
+            style="--i: 2"
+            onclick="showCaseDetail('whatsapp')"
+          >
+            <div class="expertise-card-header">
+              <span class="expertise-card-year">2024-26</span>
+              <div class="expertise-card-arrow">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </div>
+            </div>
+            <div class="expertise-card-title">Whatsapp Campaign</div>
+            <div class="expertise-card-sep"></div>
+            <div class="expertise-card-visual card-whatsapp">
+              <img
+                src="assets/img/whatsapp_campaign.jpeg"
+                alt="WhatsApp Campaign"
+              />
+            </div>
+          </div>
+
+          <!-- LinkedIn Ads -->
+          <div
+            class="expertise-card reveal"
+            style="--i: 3"
+            onclick="showCaseDetail('linkedin-ads')"
+          >
+            <div class="expertise-card-header">
+              <span class="expertise-card-year">2024-26</span>
+              <div class="expertise-card-arrow">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </div>
+            </div>
+            <div class="expertise-card-title">LinkedIn Ads</div>
+            <div class="expertise-card-sep"></div>
+            <div class="expertise-card-visual card-linkedin">
+              <img src="assets/img/linkedin_ad.jpeg" alt="LinkedIn Ads" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="about" id="about">
+        <div class="section-label reveal">
+          <span>about</span>
+          <span class="section-label-line"></span>
+        </div>
+        <div class="about-content">
+          <div class="about-text reveal">
+            <p>
+              I didn't start in marketing. I started in ops and CRM, fixing
+              things after the sale. That's where I learned something most
+              marketers miss:
+            </p>
+            <p>
+              <strong
+                >"leads are useless if no one talks to them properly."</strong
+              >
+              So I moved to the other side.
+            </p>
+            <p>
+              Now I build growth systems that don't just get attention, they get
+              action. I care less about impressions and more about what happens
+              after the click. Because growth isn't about looking busy. It's
+              about moving people forward.
+            </p>
+          </div>
+          <div class="about-photo reveal reveal-delay-2">
+            <div class="about-photo-frame">
+              <img
+                src="assets/img/profile_picture.jpeg"
+                alt="Akanksha Ghilahare"
+                id="aboutPhoto"
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Case Studies -->
+      <section class="case-studies" id="case-studies">
+        <div class="section-label reveal">
+          <span>Case Study</span>
+          <span class="section-label-line"></span>
+        </div>
+
+        <div class="case-studies-list">
+          <a
+            class="case-study-item reveal"
+            style="--i: 0"
+            onclick="showCaseDetail('whatsapp-sales')"
+          >
+            <span class="case-study-item-title"
+              >Turning Whatsapp Into Sales Tool</span
+            >
+            <div class="case-study-item-meta">
+              <span class="case-study-item-date">28th Jan 2026</span>
+              <div class="case-study-item-arrow">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M5 12H19M19 12L12 5M19 12L12 19" />
+                </svg>
+              </div>
+            </div>
+          </a>
+          <a
+            class="case-study-item reveal"
+            style="--i: 1"
+            onclick="showCaseDetail('tight-budgets')"
+          >
+            <span class="case-study-item-title"
+              >Growing Even When Budgets Are Tight</span
+            >
+            <div class="case-study-item-meta">
+              <span class="case-study-item-date">28th Jan 2026</span>
+              <div class="case-study-item-arrow">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M5 12H19M19 12L12 5M19 12L12 19" />
+                </svg>
+              </div>
+            </div>
+          </a>
+          <a
+            class="case-study-item reveal"
+            style="--i: 2"
+            onclick="showCaseDetail('tracking')"
+          >
+            <span class="case-study-item-title"
+              >Tracking That Actually Make Sence</span
+            >
+            <div class="case-study-item-meta">
+              <span class="case-study-item-date">28th Jan 2026</span>
+              <div class="case-study-item-arrow">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M5 12H19M19 12L12 5M19 12L12 19" />
+                </svg>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+    <!-- end page-main -->
+
+    <!-- ===== CASE DETAIL PAGES ===== -->
+
+    <!-- Google Ads Detail -->
+    <div class="case-detail" id="case-google-ads">
+      <button class="case-detail-back" onclick="showMain()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M19 12H5M5 12L12 19M5 12L12 5" />
+        </svg>
+        Back to all
+      </button>
+      <div class="case-detail-hero reveal">
+        <h2>Google Ads</h2>
+        <p>
+          I run Google Search campaigns that hold a 9%+ CTR and sub-₹7 CPC over
+          20 days on a ₹10K budget—built for intent, not just visibility.
+        </p>
+        <div class="case-detail-hero-img">
+          <img
+            src="assets/img/google_ad_screenshots.jpeg"
+            alt="Google Ads campaign performance"
+          />
+        </div>
+      </div>
+      <div class="case-detail-stats reveal">
+        <div class="stat-item">
+          <div class="stat-value">9.40%</div>
+          <div class="stat-label">CTR</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">₹6.90</div>
+          <div class="stat-label">Avg CPC</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">75%</div>
+          <div class="stat-label">Top of Page</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">49%</div>
+          <div class="stat-label">Absolute Top</div>
+        </div>
+      </div>
+      <div class="case-detail-grid">
+        <div class="case-detail-section reveal">
+          <h3 class="problem-title">Problem</h3>
+          <p>
+            Search traffic is expensive when relevance slips. With limited
+            budgets, even small mistakes show up fast as wasted clicks, rising
+            CPCs, or poor visibility in auctions.
+          </p>
+          <p>
+            The challenge here wasn't getting impressions. It was staying
+            visible at the top of search results while keeping costs under
+            control and performance stable over time.
+          </p>
+          <p>This meant:</p>
+          <ul>
+            <li>Competing in active auctions without overspending</li>
+            <li>Maintaining relevance as queries changed</li>
+            <li>Avoiding performance spikes that collapse after a few days</li>
+          </ul>
+          <p>Consistency was the real problem.</p>
+        </div>
+        <div class="case-detail-section reveal">
+          <h3 class="solution-title">Solution</h3>
+          <p>
+            I focused on control before scale. The campaign was structured
+            around tight intent clusters, with continuous query review to remove
+            waste early. Ads were written to closely match search intent, and
+            bids were managed to hold strong top-of-page positions without
+            chasing volume.
+          </p>
+          <p>
+            Over a sustained run, this approach delivered what you see above:
+          </p>
+          <ul>
+            <li>9.40% CTR, showing strong relevance</li>
+            <li>₹6.90 average CPC, keeping costs efficient</li>
+            <li>
+              75% Top of Page and 49% Absolute Top, indicating controlled
+              auction presence
+            </li>
+          </ul>
+          <p>
+            The goal wasn't to push traffic. It was to stay visible only where
+            it mattered.
+          </p>
+          <p>That's how Search stays predictable instead of fragile.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Meta Ads Detail -->
+    <div class="case-detail" id="case-meta-ads">
+      <button class="case-detail-back" onclick="showMain()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M19 12H5M5 12L12 19M5 12L12 5" />
+        </svg>
+        Back to all
+      </button>
+      <div class="case-detail-hero reveal">
+        <h2>Meta Ads</h2>
+        <p>
+          I run Meta campaigns that turn scroll into real WhatsApp
+          conversations—104 leads in under 10 days on a ₹3K budget, at ₹28 per
+          conversation.
+        </p>
+        <div class="case-detail-hero-img">
+          <img
+            src="assets/img/meta_ad_screenshot.jpeg"
+            alt="Meta Ads campaign performance"
+          />
+        </div>
+      </div>
+      <div class="case-detail-stats reveal">
+        <div class="stat-item">
+          <div class="stat-value">104</div>
+          <div class="stat-label">Conversations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">₹28.84</div>
+          <div class="stat-label">Per Conversation</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">₹2,999</div>
+          <div class="stat-label">Total Budget</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">₹1.1-1.4L</div>
+          <div class="stat-label">Avg Order Value</div>
+        </div>
+      </div>
+      <div class="case-detail-grid">
+        <div class="case-detail-section reveal">
+          <h3 class="problem-title">Problem</h3>
+          <p>
+            Meta ads make it easy to get attention. They don't make it easy to
+            get intent.
+          </p>
+          <p>
+            For this campaign, the challenge wasn't reach or clicks. It was
+            getting people to actually respond and start a conversation. With a
+            small budget, there was no room to waste spend on users who would
+            scroll, click, and disappear.
+          </p>
+          <p>The key problems were:</p>
+          <ul>
+            <li>People seeing ads but not taking the next step</li>
+            <li>Clicks that didn't translate into conversations</li>
+            <li>The risk of burning budget on low-intent traffic</li>
+          </ul>
+          <p>
+            The goal was clear: start real WhatsApp conversations, fast, without
+            inflating costs.
+          </p>
+        </div>
+        <div class="case-detail-section reveal">
+          <h3 class="solution-title">Solution</h3>
+          <p>
+            I built the campaign with conversations as the only success metric.
+          </p>
+          <p>
+            Instead of pushing traffic, the funnel was designed to move users
+            directly from ad to WhatsApp. Creatives focused on clarity and
+            reassurance, not hype. Audiences were layered around intent signals,
+            and anything that didn't show response was cut early.
+          </p>
+          <p>With a ₹2,999 budget, this setup delivered:</p>
+          <ul>
+            <li>104 messaging conversations</li>
+            <li>₹28.84 per conversation</li>
+            <li>Leads starting to come in within days</li>
+          </ul>
+          <p>
+            More importantly, conversations didn't stop at "hi." 2 leads
+            converted into sales, with an average order value between ₹1.1L and
+            ₹1.4L.
+          </p>
+          <p>
+            The takeaway was simple. Meta works when you stop chasing clicks and
+            start designing for conversations. When intent is respected, even
+            small budgets can lead to real revenue.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp Campaign Detail -->
+    <div class="case-detail" id="case-whatsapp">
+      <button class="case-detail-back" onclick="showMain()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M19 12H5M5 12L12 19M5 12L12 5" />
+        </svg>
+        Back to all
+      </button>
+      <div class="case-detail-hero reveal">
+        <h2>WhatsApp Campaign</h2>
+        <p>
+          I use WhatsApp to turn silent leads into real conversations through
+          simple, well-timed follow-ups.
+        </p>
+        <div class="case-detail-hero-img">
+          <img
+            src="assets/img/whatsapp_campaign_screenshot.jpeg"
+            alt="WhatsApp campaign performance"
+          />
+        </div>
+      </div>
+      <div class="case-detail-stats reveal">
+        <div class="stat-item">
+          <div class="stat-value">2</div>
+          <div class="stat-label">Leads Converted</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">₹1.1-1.4L</div>
+          <div class="stat-label">Avg Order Value</div>
+        </div>
+      </div>
+      <div class="case-detail-grid">
+        <div class="case-detail-section reveal">
+          <h3 class="problem-title">Problem</h3>
+          <p>
+            Meta Ads were bringing leads in, but not every lead converted
+            immediately.
+          </p>
+          <p>
+            Some people clicked, showed interest, and then went silent. Others
+            needed reassurance before making a high-value decision.
+          </p>
+          <p>The challenge wasn't lead quality. It was follow-through.</p>
+          <p>
+            Without a structured WhatsApp approach, intent dropped after the
+            first interaction.
+          </p>
+          <p>
+            The risk was clear: good leads coming from Meta Ads could be lost
+            simply because the conversation didn't continue at the right time.
+          </p>
+        </div>
+        <div class="case-detail-section reveal">
+          <h3 class="solution-title">Solution</h3>
+          <p>
+            I treated WhatsApp as an extension of the Meta funnel, not a
+            separate channel.
+          </p>
+          <p>
+            Instead of leaving follow-ups to chance, I built approved broadcast
+            templates designed to re-engage Meta leads. Each message focused on
+            a single trigger, such as subsidy benefits, easy EMI options, or
+            booking a free visit.
+          </p>
+          <p>
+            The language stayed simple and human, and every message pushed one
+            clear next step. Messages were timed to feel natural, not automated,
+            and only went to users who had already shown interest through Meta
+            Ads.
+          </p>
+          <p>
+            The real win wasn't message delivery. It was conversion. This
+            follow-up system helped move conversations forward, and 2 leads from
+            Meta Ads eventually converted, with an average order value between
+            ₹1.1L and ₹1.4L.
+          </p>
+          <p>
+            WhatsApp didn't create demand. It made sure demand didn't disappear.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LinkedIn Ads Detail -->
+    <div class="case-detail" id="case-linkedin-ads">
+      <button class="case-detail-back" onclick="showMain()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M19 12H5M5 12L12 19M5 12L12 5" />
+        </svg>
+        Back to all
+      </button>
+      <div class="case-detail-hero reveal">
+        <h2>LinkedIn Ads</h2>
+        <p>
+          I set up and tested LinkedIn lead campaigns with a ₹5.4K budget,
+          focused on B2B audience validation, clean structure, and future-ready
+          retargeting.
+        </p>
+        <div class="case-detail-hero-img">
+          <img
+            src="assets/img/linkedin_ad_screenshot.jpeg"
+            alt="LinkedIn Ads campaign performance"
+          />
+        </div>
+      </div>
+      <div class="case-detail-stats reveal">
+        <div class="stat-item">
+          <div class="stat-value">9K</div>
+          <div class="stat-label">Impressions</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">₹599</div>
+          <div class="stat-label">CPM</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">₹5.4K</div>
+          <div class="stat-label">Total Budget</div>
+        </div>
+      </div>
+      <div class="case-detail-grid">
+        <div class="case-detail-section reveal">
+          <h3 class="problem-title">Problem</h3>
+          <p>LinkedIn Ads are expensive by default.</p>
+          <p>
+            Clicks cost more, CPMs are higher, and mistakes show up fast. For
+            this campaign, the challenge wasn't scale. It was validation.
+          </p>
+          <p>The goal was to understand:</p>
+          <ul>
+            <li>Whether the right B2B audience could be reached</li>
+            <li>If the messaging resonated at all</li>
+            <li>Whether LinkedIn was worth scaling later</li>
+          </ul>
+          <p>
+            With a limited budget, there was no space for broad targeting or
+            vanity reach. The risk was spending money without learning anything
+            useful.
+          </p>
+        </div>
+        <div class="case-detail-section reveal">
+          <h3 class="solution-title">Solution</h3>
+          <p>
+            I built this LinkedIn campaign with learning as the only success
+            metric.
+          </p>
+          <p>
+            Instead of chasing leads on a small budget, the focus was on setting
+            the foundation right. The campaign was designed to reach a very
+            specific B2B audience and test whether the positioning and messaging
+            made sense to them. Targeting was kept tight, creatives were simple
+            and clear, and tracking was prioritised from day one.
+          </p>
+          <p>With a ₹5.4K budget, the campaign delivered:</p>
+          <ul>
+            <li>9K impressions</li>
+            <li>₹599 CPM</li>
+            <li>Clean audience reach for validation</li>
+          </ul>
+          <p>
+            More importantly, this setup helped confirm three things: the right
+            B2B audience could be reached, the messaging was relevant enough to
+            hold attention, and the tracking and retargeting foundation was
+            ready for future scale.
+          </p>
+          <p>
+            The takeaway was simple. LinkedIn isn't a quick-win platform. It
+            works best when you treat it as a foundation channel, not a
+            shortcut. When setup and learning are done right early on, scaling
+            later becomes a lot easier.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Turning WhatsApp Into Sales Detail -->
+    <div class="case-detail" id="case-whatsapp-sales">
+      <button class="case-detail-back" onclick="showMain()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M19 12H5M5 12L12 19M5 12L12 5" />
+        </svg>
+        Back to all
+      </button>
+      <div class="case-detail-hero reveal">
+        <h2>Turning WhatsApp Into Sales</h2>
+      </div>
+      <div class="case-detail-grid">
+        <div class="case-detail-section reveal">
+          <p>
+            Most leads don't disappear because they aren't interested. They
+            disappear because the conversation stops too early.
+          </p>
+          <p>
+            After Meta Ads brought leads in, many people needed a reminder, some
+            needed clarity, and some just needed time. Without a proper
+            follow-up system, interest slowly faded.
+          </p>
+          <p>
+            The problem wasn't lead quality. It was what happened after the
+            first click.
+          </p>
+        </div>
+        <div class="case-detail-section reveal">
+          <h3 class="solution-title">What I Did</h3>
+          <p>
+            I treated WhatsApp as part of the funnel, not just a place to reply.
+            I built simple, approved broadcast templates that sounded human and
+            had one clear purpose per message.
+          </p>
+          <p>
+            No long explanations, no pressure. Just the right nudge at the right
+            time. Messages focused on real decision triggers like subsidy
+            details, EMI options, and booking a free visit.
+          </p>
+          <p>
+            Every Meta lead entered a structured follow-up flow instead of
+            sitting idle.
+          </p>
+        </div>
+      </div>
+      <div class="case-detail-grid" style="margin-top: 2rem">
+        <div class="case-detail-section reveal">
+          <h3 class="problem-title">What Changed</h3>
+          <p>
+            Conversations started moving again. Leads replied. Questions came
+            in. Follow-ups felt natural instead of forced.
+          </p>
+          <p>
+            Most importantly, the system worked end to end. From Meta Ads to
+            WhatsApp to sales. Two leads converted through this flow, with an
+            average order value between ₹1.1L and ₹1.4L. WhatsApp didn't create
+            demand, but it made sure demand didn't get lost.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Growing Even When Budgets Are Tight Detail -->
+    <div class="case-detail" id="case-tight-budgets">
+      <button class="case-detail-back" onclick="showMain()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M19 12H5M5 12L12 19M5 12L12 5" />
+        </svg>
+        Back to all
+      </button>
+      <div class="case-detail-hero reveal">
+        <h2>Growing Even When Budgets Are Tight</h2>
+      </div>
+      <div class="case-detail-grid">
+        <div class="case-detail-section reveal">
+          <p>Big budgets hide mistakes. Small budgets expose them.</p>
+          <p>
+            While working across Meta and Google, the challenge wasn't to scale
+            fast. It was to grow without burning money. Every campaign had to
+            justify its spend, because there was no room for trial and error
+            that didn't lead somewhere.
+          </p>
+          <p>The focus had to be on intent, not volume.</p>
+        </div>
+        <div class="case-detail-section reveal">
+          <h3 class="solution-title">What I Did</h3>
+          <p>I planned campaigns with constraints in mind.</p>
+          <p>
+            On Google, I focused only on high intent searches and controlled
+            costs by tightening keywords and removing waste early. On Meta, I
+            built message-first campaigns that pushed users into conversation
+            instead of passive clicks.
+          </p>
+          <p>
+            Anything that didn't show early signs of intent was cut quickly. The
+            funnel didn't stop at the ad. It continued into WhatsApp so interest
+            didn't fade after the first touch.
+          </p>
+        </div>
+      </div>
+      <div class="case-detail-grid" style="margin-top: 2rem">
+        <div class="case-detail-section reveal">
+          <h3 class="problem-title">What Changed</h3>
+          <p>
+            Results became more predictable even with limited spend. Search ads
+            stayed efficient and stable. Meta campaigns started generating
+            conversations within days.
+          </p>
+          <p>
+            Budgets stayed lean, but outcomes stayed real. Growth no longer
+            depended on spending more. It depended on respecting intent at every
+            step.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tracking That Actually Make Sence Detail -->
+    <div class="case-detail" id="case-tracking">
+      <button class="case-detail-back" onclick="showMain()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M19 12H5M5 12L12 19M5 12L12 5" />
+        </svg>
+        Back to all
+      </button>
+      <div class="case-detail-hero reveal">
+        <h2>Tracking That Actually Make Sence.</h2>
+      </div>
+      <div class="case-detail-grid">
+        <div class="case-detail-section reveal">
+          <p>
+            Most marketing problems aren't about traffic or ads. They're about
+            not knowing what's actually happening.
+          </p>
+          <p>
+            At Samurai Labs and Pinchko, work was happening across ads, content,
+            and platforms, but decisions still felt unclear. Numbers were there,
+            but answers weren't.
+          </p>
+          <p>
+            That's where I focused first making sure tracking actually made
+            sense, so every decision could be based on real user behavior
+            instead of assumptions.
+          </p>
+        </div>
+        <div class="case-detail-section reveal">
+          <h3 class="solution-title">What I Did</h3>
+          <p>
+            I started by cleaning up how data was being collected and read. GA4,
+            GTM, Search Console, and Bing Webmaster Tools were set up in a way
+            that actually talked to each other.
+          </p>
+          <p>
+            Instead of tracking everything blindly, I focused only on actions
+            that mattered like meaningful clicks, form interactions, and how
+            users moved across key pages.
+          </p>
+          <p>
+            The idea was simple. If something influences a decision, it should
+            be visible. If it doesn't, it shouldn't distract.
+          </p>
+        </div>
+      </div>
+      <div class="case-detail-grid" style="margin-top: 2rem">
+        <div class="case-detail-section reveal">
+          <h3 class="problem-title">What Changed</h3>
+          <p>
+            Once the tracking was in place, marketing decisions became easier
+            and calmer. There was no need to guess which channel was working or
+            why a page felt weak.
+          </p>
+          <p>
+            Patterns started showing up on their own. Which platforms brought
+            serious users. Which pages kept attention. Where people hesitated.
+            Tracking stopped being a background task and became part of everyday
+            thinking.
+          </p>
+          <p>
+            That clarity helped teams move with confidence instead of
+            assumptions, which is where real performance starts.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+      <div class="footer-top reveal">
+        <a
+          href="https://happenstance.ai/u/Akankshag"
+          class="footer-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Happenstance.ai</a
+        >
+        <a
+          href="https://www.instagram.com/akanksha.20_"
+          class="footer-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Instagram</a
+        >
+        <a
+          href="https://www.linkedin.com/in/akanksha-ghilahare-83844b229/"
+          class="footer-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          >LinkedIn</a
+        >
+      </div>
+      <div class="footer-tagline reveal">
+        <p>
+          From <strong>"I'll get back to you"</strong><br />to
+          <strong>"Here's your next customer."</strong><br />Performance
+          marketing built on real ops experience.
+        </p>
+      </div>
+      <div class="footer-contact reveal">
+        <a href="tel:7089560073">7089560073</a>
+        <a href="mailto:Akankshaghilahare@gmail.com"
+          >Akankshaghilahare@gmail.com</a
+        >
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Akanksha Ghilahare. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // ===== Page Loader =====
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("pageLoader").classList.add("done");
+        }, 800);
+      });
+
+      // ===== Cursor Glow =====
+      const glow = document.getElementById("cursorGlow");
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.addEventListener("mousemove", (e) => {
+          glow.style.left = e.clientX + "px";
+          glow.style.top = e.clientY + "px";
+        });
+      }
+
+      // ===== Mobile Nav Toggle =====
+      document.getElementById("navToggle").addEventListener("click", () => {
+        document.getElementById("navLinks").classList.toggle("open");
+      });
+
+      // ===== Contact Popup =====
+      function openContactPopup() {
+        const overlay = document.getElementById("contactPopupOverlay");
+        overlay.classList.add("open");
+        overlay.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        document.addEventListener("keydown", onContactPopupKeydown);
+      }
+
+      function closeContactPopup(event) {
+        if (
+          event &&
+          event.target !== document.getElementById("contactPopupOverlay")
+        )
+          return;
+        const overlay = document.getElementById("contactPopupOverlay");
+        overlay.classList.remove("open");
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        document.removeEventListener("keydown", onContactPopupKeydown);
+      }
+
+      function onContactPopupKeydown(e) {
+        if (e.key === "Escape") closeContactPopup();
+      }
+
+      // ===== Scroll Reveal =====
+      const revealElements = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px",
+        },
+      );
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+
+      // ===== Page Navigation (Main ↔ Case Detail) =====
+      function showCaseDetail(id) {
+        const main = document.getElementById("pageMain");
+        const allDetails = document.querySelectorAll(".case-detail");
+        const target = document.getElementById("case-" + id);
+
+        main.style.display = "none";
+        allDetails.forEach((d) => {
+          d.classList.remove("active");
+        });
+
+        if (target) {
+          target.classList.add("active");
+          target
+            .querySelectorAll(".reveal")
+            .forEach((el) => el.classList.remove("active"));
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+      }
+
+      function showMain() {
+        const main = document.getElementById("pageMain");
+        const allDetails = document.querySelectorAll(".case-detail");
+
+        allDetails.forEach((d) => {
+          d.classList.remove("active");
+        });
+        main.style.display = "";
+
+        // Re-observe reveals
+        revealElements.forEach((el) => {
+          if (el.classList.contains("active")) return;
+          revealObserver.observe(el);
+        });
+      }
+
+      // ===== Parallax on Scroll =====
+      let ticking = false;
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            const scrollY = window.scrollY;
+
+            // Parallax for hero
+            const hero = document.querySelector(".hero-headline");
+            if (hero) {
+              hero.style.transform = `translateY(${scrollY * 0.12}px)`;
+            }
+
+            // Nav hide/show
+            const nav = document.getElementById("mainNav");
+            if (scrollY > 100) {
+              nav.style.background = "rgba(14, 11, 8, 0.95)";
+            } else {
+              nav.style.background = "rgba(14, 11, 8, 0.8)";
+            }
+
+            ticking = false;
+          });
+          ticking = true;
+        }
+      });
+
+      // ===== Smooth anchor scrolling =====
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+            document.getElementById("navLinks").classList.remove("open");
+          }
+        });
+      });
+
+      // ===== Counter animation for stats =====
+      const statObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const stats = entry.target.querySelectorAll(".stat-value");
+              stats.forEach((stat) => {
+                stat.style.opacity = "0";
+                stat.style.transform = "translateY(20px)";
+                setTimeout(() => {
+                  stat.style.transition =
+                    "all 0.6s cubic-bezier(0.22, 1, 0.36, 1)";
+                  stat.style.opacity = "1";
+                  stat.style.transform = "translateY(0)";
+                }, 200);
+              });
+              statObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.3 },
+      );
+
+      document
+        .querySelectorAll(".case-detail-stats")
+        .forEach((s) => statObserver.observe(s));
+    </script>
+  </body>
+</html>
